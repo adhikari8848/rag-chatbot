@@ -1,0 +1,16 @@
+langchain
+langchain-google-genai
+langchain-openai
+langchain-groq
+langchain-xai
+gradio
+python-dotenv
+pypdf
+pydantic
+chromadb
+langchain
+langchain-community
+huggingface_hub
+fastapi
+jinja2
+starlette
