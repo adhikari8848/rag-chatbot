@@ -3,9 +3,11 @@ import shutil
 from tempfile import NamedTemporaryFile
 from fastapi import APIRouter, File, UploadFile, Form, HTTPException
 
-from schemas.chat import ChatRequest
+from schemas.chat import ChatRequest, IcebreakerRequest
 from services.llm_service import get_llm
 from services.rag_service import process_pdf_and_query
+from services.linkedin_service import extract_linkedin_profile
+from services.icebreaker_service import process_icebreaker_query
 
 router = APIRouter()
 
@@ -54,3 +56,20 @@ async def rag_chat_endpoint(
         # Clean up temporary file so we don't clutter the disk
         if temp_file_path and os.path.exists(temp_file_path):
             os.remove(temp_file_path)
+
+@router.post("/icebreaker_chat")
+async def icebreaker_chat_endpoint(request: IcebreakerRequest):
+    """
+    RAG chat endpoint for LinkedIn profile. Provide a URL (or empty for mock) and a query.
+    """
+    if not request.query.strip():
+        raise HTTPException(status_code=400, detail="Query cannot be empty.")
+        
+    try:
+        mock = not bool(request.url.strip())
+        profile_data = extract_linkedin_profile(request.url, mock=mock)
+        result = process_icebreaker_query(profile_data, request.query, request.provider, request.model_name)
+        return {"response": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+

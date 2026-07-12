@@ -1,16 +1,36 @@
+# langchain
 langchain
+langchain-community
 langchain-google-genai
 langchain-openai
 langchain-groq
 langchain-xai
-gradio
+
+# environment variables
 python-dotenv
+
+# file upload
 pypdf
+# schema validation
 pydantic
+# vector database
 chromadb
-langchain
-langchain-community
+
+
 huggingface_hub
+
+# frontend
+gradio
+# backend api
 fastapi
+# server side templating engine
 jinja2
+# ASGI framework
 starlette
+
+# llama-index
+llama-index-core
+# llama-index-llms-ibm
+# llama-index-embeddings-ibm
+llama-index-readers-web
+llama-hub
